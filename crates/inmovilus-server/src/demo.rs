@@ -1,7 +1,7 @@
 //! Datos de ejemplo para desarrollo: dos inmobiliarias con su cartera.
 
 use inmovilus_core::{
-    AgencyId, Condition, Listing, OwnerId, PredialStatus, Property, PropertyId, PropertyKind,
+    AgencyId, Condition, Listing, Owner, OwnerId, PredialStatus, Property, PropertyId, PropertyKind,
     PublicOffer, ServiceBill, ServiceKind, ServiceStatus,
 };
 use uuid::Uuid;
@@ -64,6 +64,16 @@ pub fn seed(store: &Store) -> Demo {
     let los_andes = AgencyId::new();
     let habitar = AgencyId::new();
     let (sabana, marta, carlos) = (OwnerId::new(), OwnerId::new(), OwnerId::new());
+    store.insert_agency(los_andes, "Inmobiliaria Los Andes");
+    store.insert_agency(habitar, "Habitar Propiedades");
+    for (id, agency_id, name) in [
+        (sabana, los_andes, "Inversiones Sabana S.A.S."),
+        (marta, los_andes, "Marta Gómez"),
+        (carlos, habitar, "Carlos Restrepo"),
+    ] {
+        store.insert_owner(Owner { id, agency_id, name: name.into() });
+    }
+    let mut laura = None;
 
     for p in [
         prop(los_andes, sabana, Apartamento, "Cra 15 # 85-20, apto 502", "Chicó", "Bogotá", Some("Laura Pérez"), 2_800_000,
@@ -77,6 +87,9 @@ pub fn seed(store: &Store) -> Demo {
         prop(habitar, carlos, Casa, "Cra 66 # 9-40", "El Limonar", "Cali", None, 2_000_000,
             [(AlDia, 20_000, 6), (AlDia, 18_000, 14), (NoAplica, 0, 0), (NoAplica, 0, 0)], NecesitaReparacion, PredialStatus::Mora),
     ] {
+        if p.tenant.as_deref() == Some("Laura Pérez") {
+            laura = Some(p.id);
+        }
         store.insert_property(p);
     }
 
@@ -109,8 +122,11 @@ pub fn seed(store: &Store) -> Demo {
         token_habitar: token(),
         token_inquilino: token(),
     };
-    store.insert_session(demo.token_los_andes.clone(), Session { agency_id: los_andes, role: Role::Agente });
-    store.insert_session(demo.token_habitar.clone(), Session { agency_id: habitar, role: Role::Agente });
-    store.insert_session(demo.token_inquilino.clone(), Session { agency_id: los_andes, role: Role::Inquilino });
+    store.insert_session(demo.token_los_andes.clone(), Session { agency_id: los_andes, role: Role::Agente, property_id: None });
+    store.insert_session(demo.token_habitar.clone(), Session { agency_id: habitar, role: Role::Agente, property_id: None });
+    store.insert_session(demo.token_inquilino.clone(), Session { agency_id: los_andes, role: Role::Inquilino, property_id: laura });
+    store.insert_demo_login("los_andes", &demo.token_los_andes);
+    store.insert_demo_login("habitar", &demo.token_habitar);
+    store.insert_demo_login("inquilina", &demo.token_inquilino);
     demo
 }
