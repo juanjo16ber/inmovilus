@@ -23,9 +23,38 @@ Las pruebas en `crates/inmovilus-server/tests/aislamiento.rs` lo verifican.
 | --- | --- |
 | `crates/inmovilus-core` | Modelo: inmuebles, servicios, predial, estado, alertas, puntaje y comparador de precios. |
 | `crates/inmovilus-server` | API HTTP (Axum). Almacenamiento en memoria por ahora. |
+| `crates/inmovilus-app` | App en Dioxus: un solo código para web, computador y celular. Usa esta API. |
 | `migrations` | Esquema de Postgres con seguridad por filas. |
 
-Próximo paso: la app para celular y computador con Dioxus, que use esta API.
+## App (Dioxus)
+
+Pantallas del agente (inicio con pendientes, arriendos, propietarios, alertas, ficha de cada
+inmueble), del inquilino (mi arriendo, servicios, reportar daño, historial) y el comparador
+público de precios. Barra lateral en computador, barra inferior en celular, modo oscuro.
+
+El inquilino **no** marca pagos: avisa que pagó, el servicio queda "en revisión" y la
+inmobiliaria lo confirma.
+
+```sh
+# Una vez: herramientas
+rustup target add wasm32-unknown-unknown
+cargo install dioxus-cli@0.7.10 --locked     # o cargo binstall dioxus-cli@0.7.10
+
+# Compilar la app web y servirla junto con la API (mismo origen, sin CORS)
+cd crates/inmovilus-app && dx bundle --platform web --release --profile wasm-release --out-dir ../../dist
+cd ../.. && INMOVILUS_DEMO=1 INMOVILUS_APP_DIR=dist/public cargo run -p inmovilus-server
+# abrir http://127.0.0.1:3000 y elegir un perfil de demostración
+```
+
+La app web pesa unos 960 KB (unos 385 KB comprimidos) la primera vez; luego el navegador la guarda.
+Para computador y celular: `dx serve --platform desktop` o `--platform android` / `ios`
+(falta configurar los kits de Android e iOS).
+
+### Seguridad de la app
+- Política de contenido (CSP): solo archivos propios, sin scripts ni estilos en línea, sin iframes.
+- El token va en `sessionStorage` (se borra al cerrar la pestaña). Con passkeys pasará a cookie `HttpOnly`.
+- Todo texto se muestra como texto: un reporte con `<script>` no se ejecuta (probado en navegador).
+- La entrada de demostración (`/api/demo/login`) solo existe con `INMOVILUS_DEMO=1`.
 
 ## Comandos
 

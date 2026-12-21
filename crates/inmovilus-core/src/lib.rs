@@ -71,6 +71,9 @@ pub enum ServiceStatus {
     AlDia,
     PorVencer,
     Vencido,
+    /// El inquilino envió el soporte de pago; la inmobiliaria debe confirmarlo.
+    /// El inquilino nunca marca un pago como hecho.
+    EnRevision,
     NoAplica,
 }
 
@@ -166,7 +169,7 @@ impl Property {
                 .iter()
                 .map(|s| match s.status {
                     ServiceStatus::AlDia => 1.0,
-                    ServiceStatus::PorVencer => 0.5,
+                    ServiceStatus::PorVencer | ServiceStatus::EnRevision => 0.5,
                     _ => 0.0,
                 })
                 .sum::<f64>()
@@ -199,6 +202,7 @@ pub enum Severity {
 pub enum AlertKind {
     ServicioVencido { service: ServiceKind, amount: Cop },
     ServicioPorVencer { service: ServiceKind, due_day: u8 },
+    SoporteEnRevision { service: ServiceKind, amount: Cop },
     PredialPendiente,
     PredialEnMora,
     NecesitaReparacion,
@@ -228,6 +232,10 @@ pub fn alerts(properties: &[Property]) -> Vec<Alert> {
                     ServiceStatus::PorVencer => Some((
                         Severity::Info,
                         AlertKind::ServicioPorVencer { service: *kind, due_day: bill.due_day },
+                    )),
+                    ServiceStatus::EnRevision => Some((
+                        Severity::Urgente,
+                        AlertKind::SoporteEnRevision { service: *kind, amount: bill.amount },
                     )),
                     _ => None,
                 };
@@ -406,6 +414,15 @@ mod tests {
         assert_eq!(c.offers[0].move_in(), 8_790_000);
         assert_eq!(c.cheapest_monthly, Some(0));
         assert_eq!(c.offers[c.cheapest_move_in.unwrap()].agency_name, "Casa Clara");
+    }
+
+    #[test]
+    fn soporte_en_revision_es_urgente_y_vale_medio() {
+        let p = property(Some("Ana"), [EnRevision, AlDia, AlDia, AlDia]);
+        let a = alerts(std::slice::from_ref(&p));
+        assert_eq!(a[0].severity, Severity::Urgente);
+        assert!(matches!(a[0].kind, AlertKind::SoporteEnRevision { service: ServiceKind::Agua, .. }));
+        assert_eq!(p.score(), 94);
     }
 
     #[test]
