@@ -1,6 +1,6 @@
 //! Datos de ejemplo para desarrollo: dos inmobiliarias con su cartera.
 
-use inmovilus_core::{
+use inmobilus_core::{
     AgencyId, Condition, Listing, Owner, OwnerId, PredialStatus, Property, PropertyId, PropertyKind,
     PublicOffer, ServiceBill, ServiceKind, ServiceStatus,
 };

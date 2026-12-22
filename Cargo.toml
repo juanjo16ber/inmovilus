@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/inmovilus-core", "crates/inmovilus-server", "crates/inmovilus-app"]
+members = ["crates/inmobilus-core", "crates/inmobilus-server", "crates/inmobilus-app"]
 
 [workspace.package]
 edition = "2021"

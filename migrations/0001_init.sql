@@ -1,10 +1,10 @@
--- Esquema inicial de Inmovilus para Postgres.
+-- Esquema inicial de Inmobilus para Postgres.
 --
 -- Aislamiento entre inmobiliarias con seguridad por filas (RLS):
 -- el servidor, al empezar cada transacción, fija la inmobiliaria de la sesión con
 --   SELECT set_config('app.agency_id', '<uuid>', true);
 -- y Postgres solo deja ver y cambiar filas de esa inmobiliaria, aunque una
--- consulta olvide el filtro. La app se conecta con el rol inmovilus_app, que
+-- consulta olvide el filtro. La app se conecta con el rol inmobilus_app, que
 -- no es dueño de las tablas y por eso no puede saltarse las políticas.
 
 CREATE TABLE agencies (
@@ -96,9 +96,9 @@ CREATE POLICY ofertas_solo_duena ON public_offers FOR ALL
 
 -- Rol con el que se conecta la app: sin privilegios de dueño ni BYPASSRLS.
 DO $$ BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'inmovilus_app') THEN
-        CREATE ROLE inmovilus_app NOLOGIN NOBYPASSRLS;
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'inmobilus_app') THEN
+        CREATE ROLE inmobilus_app NOLOGIN NOBYPASSRLS;
     END IF;
 END $$;
-GRANT SELECT, INSERT, UPDATE, DELETE ON owners, properties, service_bills, history_entries, public_offers TO inmovilus_app;
-GRANT SELECT ON agencies TO inmovilus_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON owners, properties, service_bills, history_entries, public_offers TO inmobilus_app;
+GRANT SELECT ON agencies TO inmobilus_app;

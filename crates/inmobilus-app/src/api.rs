@@ -1,10 +1,10 @@
-//! Cliente de la API de Inmovilus.
+//! Cliente de la API de Inmobilus.
 //!
 //! La app nunca decide qué datos puede ver: los pide con el token de sesión y el
 //! servidor responde solo lo de su inmobiliaria. Un 404 puede ser "no existe"
 //! o "es de otra inmobiliaria"; la app no los distingue.
 
-use inmovilus_core::{
+use inmobilus_core::{
     Alert, Comparison, Condition, Listing, Owner, PredialStatus, Property, ServiceKind,
     ServiceStatus,
 };
@@ -57,14 +57,14 @@ fn storage() -> Option<web_sys::Storage> {
 
 #[cfg(target_arch = "wasm32")]
 pub fn token() -> Option<String> {
-    storage()?.get_item("inmovilus-token").ok()?
+    storage()?.get_item("inmobilus-token").ok()?
 }
 #[cfg(target_arch = "wasm32")]
 pub fn set_token(t: Option<&str>) {
     if let Some(s) = storage() {
         let _ = match t {
-            Some(t) => s.set_item("inmovilus-token", t),
-            None => s.remove_item("inmovilus-token"),
+            Some(t) => s.set_item("inmobilus-token", t),
+            None => s.remove_item("inmobilus-token"),
         };
     }
 }
@@ -87,7 +87,7 @@ pub fn set_token(t: Option<&str>) {
 }
 #[cfg(not(target_arch = "wasm32"))]
 fn base() -> String {
-    std::env::var("INMOVILUS_API").unwrap_or_else(|_| "http://127.0.0.1:3000".into())
+    std::env::var("INMOBILUS_API").unwrap_or_else(|_| "http://127.0.0.1:3000".into())
 }
 
 // ---------- Peticiones ----------

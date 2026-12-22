@@ -2676,11 +2676,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "inmovilus-app"
+name = "inmobilus-app"
 version = "0.1.0"
 dependencies = [
  "dioxus",
- "inmovilus-core",
+ "inmobilus-core",
  "reqwest",
  "serde",
  "serde_json",
@@ -2689,7 +2689,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "inmovilus-core"
+name = "inmobilus-core"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -2698,12 +2698,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "inmovilus-server"
+name = "inmobilus-server"
 version = "0.1.0"
 dependencies = [
  "axum",
  "http-body-util",
- "inmovilus-core",
+ "inmobilus-core",
  "serde",
  "serde_json",
  "tokio",

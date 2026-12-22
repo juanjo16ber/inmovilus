@@ -1,4 +1,4 @@
-# Inmovilus
+# Inmobilus
 
 App de arriendos para inmobiliarias, propietarios e inquilinos: servicios al día
 (agua, luz, gas, internet), estado de cada inmueble con historial de fotos,
@@ -15,15 +15,15 @@ Todo en Rust. Software de servicios (SaaS): cada inmobiliaria es un cliente aisl
    404, igual que uno que no existe.
 3. En Postgres, seguridad por filas (`migrations/0001_init.sql`) repite la regla.
 
-Las pruebas en `crates/inmovilus-server/tests/aislamiento.rs` lo verifican.
+Las pruebas en `crates/inmobilus-server/tests/aislamiento.rs` lo verifican.
 
 ## Estructura
 
 | Carpeta | Qué hay |
 | --- | --- |
-| `crates/inmovilus-core` | Modelo: inmuebles, servicios, predial, estado, alertas, puntaje y comparador de precios. |
-| `crates/inmovilus-server` | API HTTP (Axum). Almacenamiento en memoria por ahora. |
-| `crates/inmovilus-app` | App en Dioxus: un solo código para web, computador y celular. Usa esta API. |
+| `crates/inmobilus-core` | Modelo: inmuebles, servicios, predial, estado, alertas, puntaje y comparador de precios. |
+| `crates/inmobilus-server` | API HTTP (Axum). Almacenamiento en memoria por ahora. |
+| `crates/inmobilus-app` | App en Dioxus: un solo código para web, computador y celular. Usa esta API. |
 | `migrations` | Esquema de Postgres con seguridad por filas. |
 
 ## App (Dioxus)
@@ -41,8 +41,8 @@ rustup target add wasm32-unknown-unknown
 cargo install dioxus-cli@0.7.10 --locked     # o cargo binstall dioxus-cli@0.7.10
 
 # Compilar la app web y servirla junto con la API (mismo origen, sin CORS)
-cd crates/inmovilus-app && dx bundle --platform web --release --profile wasm-release --out-dir ../../dist
-cd ../.. && INMOVILUS_DEMO=1 INMOVILUS_APP_DIR=dist/public cargo run -p inmovilus-server
+cd crates/inmobilus-app && dx bundle --platform web --release --profile wasm-release --out-dir ../../dist
+cd ../.. && INMOBILUS_DEMO=1 INMOBILUS_APP_DIR=dist/public cargo run -p inmobilus-server
 # abrir http://127.0.0.1:3000 y elegir un perfil de demostración
 ```
 
@@ -54,13 +54,13 @@ Para computador y celular: `dx serve --platform desktop` o `--platform android` 
 - Política de contenido (CSP): solo archivos propios, sin scripts ni estilos en línea, sin iframes.
 - El token va en `sessionStorage` (se borra al cerrar la pestaña). Con passkeys pasará a cookie `HttpOnly`.
 - Todo texto se muestra como texto: un reporte con `<script>` no se ejecuta (probado en navegador).
-- La entrada de demostración (`/api/demo/login`) solo existe con `INMOVILUS_DEMO=1`.
+- La entrada de demostración (`/api/demo/login`) solo existe con `INMOBILUS_DEMO=1`.
 
 ## Comandos
 
 ```sh
 cargo test                                   # todas las pruebas
-INMOVILUS_DEMO=1 cargo run -p inmovilus-server   # servidor con datos de ejemplo en :3000
+INMOBILUS_DEMO=1 cargo run -p inmobilus-server   # servidor con datos de ejemplo en :3000
 ```
 
 Con el modo demo, la consola muestra tokens de prueba:
