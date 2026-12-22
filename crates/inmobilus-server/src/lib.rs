@@ -1,4 +1,4 @@
-//! API HTTP de Inmovilus.
+//! API HTTP de Inmobilus.
 //!
 //! Regla de seguridad central: **ninguna inmobiliaria puede leer ni cambiar
 //! datos de otra.** Se cumple en tres capas:
@@ -23,7 +23,7 @@ use axum::http::request::Parts;
 use axum::http::{header, StatusCode};
 use axum::routing::{get, post, put};
 use axum::{Json, Router};
-use inmovilus_core::{
+use inmobilus_core::{
     alerts, compare, AgencyId, Alert, Comparison, Condition, HistoryEntry, Listing, Owner,
     PredialStatus, Property, PropertyId, ServiceKind, ServiceStatus,
 };

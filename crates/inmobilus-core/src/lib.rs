@@ -1,4 +1,4 @@
-//! Modelo de dominio de Inmovilus.
+//! Modelo de dominio de Inmobilus.
 //!
 //! Todo dato de administración pertenece a una inmobiliaria ([`AgencyId`]).
 //! Las capas superiores (servidor y base de datos) deben filtrar siempre por

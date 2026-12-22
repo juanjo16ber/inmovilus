@@ -2,7 +2,7 @@
 //! texto fijo de este archivo y números; nunca con datos que escribe una persona.
 
 use dioxus::prelude::*;
-use inmovilus_core::{Condition, PredialStatus, Property, PropertyKind, ServiceKind, ServiceStatus};
+use inmobilus_core::{Condition, PredialStatus, Property, PropertyKind, ServiceKind, ServiceStatus};
 
 pub fn icon_path(n: &str) -> &'static str {
     match n {

@@ -5,8 +5,8 @@ use std::sync::Arc;
 use axum::body::Body;
 use axum::http::{Method, Request, StatusCode};
 use http_body_util::BodyExt;
-use inmovilus_core::Property;
-use inmovilus_server::{app, demo, Store};
+use inmobilus_core::Property;
+use inmobilus_server::{app, demo, Store};
 use tower::ServiceExt;
 
 async fn call(store: &Arc<Store>, method: Method, uri: &str, token: Option<&str>, body: Option<&str>) -> (StatusCode, Vec<u8>) {
@@ -81,7 +81,7 @@ async fn puede_cambiar_lo_suyo() {
     let (s, body) = call(&store, Method::PUT, &uri, Some(&d.token_los_andes), Some(r#"{"status":"al_dia"}"#)).await;
     assert_eq!(s, StatusCode::OK);
     let p: Property = serde_json::from_slice(&body).unwrap();
-    assert_eq!(p.services[&inmovilus_core::ServiceKind::Agua].status, inmovilus_core::ServiceStatus::AlDia);
+    assert_eq!(p.services[&inmobilus_core::ServiceKind::Agua].status, inmobilus_core::ServiceStatus::AlDia);
 }
 
 #[tokio::test]
@@ -89,7 +89,7 @@ async fn alertas_solo_de_la_propia_cartera() {
     let (store, d) = setup();
     let mios: Vec<_> = store.properties(d.los_andes).iter().map(|p| p.id).collect();
     let (_, body) = call(&store, Method::GET, "/api/alerts", Some(&d.token_los_andes), None).await;
-    let alerts: Vec<inmovilus_core::Alert> = serde_json::from_slice(&body).unwrap();
+    let alerts: Vec<inmobilus_core::Alert> = serde_json::from_slice(&body).unwrap();
     assert!(!alerts.is_empty());
     assert!(alerts.iter().all(|a| mios.contains(&a.property_id)));
 }
@@ -164,7 +164,7 @@ async fn soporte_de_pago_queda_en_revision_y_no_al_dia() {
     let (s, body) = call(&store, Method::POST, "/api/me/services/gas/support", Some(&d.token_inquilino), None).await;
     assert_eq!(s, StatusCode::OK);
     let p: Property = serde_json::from_slice(&body).unwrap();
-    assert_eq!(p.services[&inmovilus_core::ServiceKind::Gas].status, inmovilus_core::ServiceStatus::EnRevision);
+    assert_eq!(p.services[&inmobilus_core::ServiceKind::Gas].status, inmobilus_core::ServiceStatus::EnRevision);
     let (s, _) = call(&store, Method::POST, "/api/me/services/gas/support", Some(&d.token_inquilino), None).await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "no se reenvía dos veces");
     let (s, _) = call(&store, Method::POST, "/api/me/services/telefono/support", Some(&d.token_inquilino), None).await;

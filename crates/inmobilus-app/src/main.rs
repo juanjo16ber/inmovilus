@@ -1,11 +1,11 @@
-//! Inmovilus: una sola app en Dioxus para la web, el computador y el celular.
+//! Inmobilus: una sola app en Dioxus para la web, el computador y el celular.
 //! Toda la seguridad la decide el servidor; la app solo muestra lo que recibe.
 
 mod api;
 mod ui;
 
 use dioxus::prelude::*;
-use inmovilus_core::{
+use inmobilus_core::{
     Alert, AlertKind, Condition, PredialStatus, Property, ServiceKind, ServiceStatus, Severity,
 };
 
@@ -135,9 +135,9 @@ fn Entrar() -> Element {
     rsx! {
         main { class: "entrar",
             section { class: "ent-arte",
-                Art { kind: inmovilus_core::PropertyKind::Apartamento, seed: "entrar".to_string() }
+                Art { kind: inmobilus_core::PropertyKind::Apartamento, seed: "entrar".to_string() }
                 div { class: "ent-txt",
-                    span { class: "marca", Logo {} "Inmovilus" }
+                    span { class: "marca", Logo {} "Inmobilus" }
                     p { "Arriendos al día: servicios, estado de cada inmueble y predial, en un solo lugar." }
                 }
             }
@@ -231,7 +231,7 @@ fn Marco() -> Element {
         a { class: "saltar", href: "#contenido", "Saltar al contenido" }
         div { class: "app",
             aside { class: "lado",
-                Link { class: "marca", to: Route::Raiz {}, Logo {} "Inmovilus" }
+                Link { class: "marca", to: Route::Raiz {}, Logo {} "Inmobilus" }
                 nav { class: "nav", "aria-label": "Secciones", {enlaces.iter().cloned()} }
                 Link { class: "nav-ext", to: Route::Comparar {}, Icon { n: "search" } span { "Comparar precios" } }
                 div { class: "cuenta",
@@ -244,7 +244,7 @@ fn Marco() -> Element {
             }
             div { class: "col",
                 header { class: "arriba",
-                    Link { class: "marca", to: Route::Raiz {}, Logo {} "Inmovilus" }
+                    Link { class: "marca", to: Route::Raiz {}, Logo {} "Inmobilus" }
                     button { class: "icono", r#type: "button", "aria-label": "Salir", onclick: salir, Icon { n: "out" } }
                 }
                 div { class: "aisla", Icon { n: "lock" } span { b { "{me.agency_name}" } " · Solo ves los datos de tu inmobiliaria." } }
@@ -864,7 +864,7 @@ fn Comparar() -> Element {
     let con_sesion = api::token().is_some();
     rsx! {
         header { class: "publico",
-            Link { class: "marca", to: Route::Raiz {}, Logo {} "Inmovilus" }
+            Link { class: "marca", to: Route::Raiz {}, Logo {} "Inmobilus" }
             if con_sesion {
                 Link { class: "btn s lin", to: Route::Raiz {}, Icon { n: "back" } "Volver a mi cuenta" }
             } else {
